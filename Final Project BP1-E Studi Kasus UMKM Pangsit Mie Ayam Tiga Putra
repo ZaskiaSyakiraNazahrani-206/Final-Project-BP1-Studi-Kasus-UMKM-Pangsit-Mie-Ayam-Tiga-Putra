@@ -1,0 +1,128 @@
+package com.mycompany.studikasusumkm;
+import java.util.Scanner;
+public class StudiKasusUMKM {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        String[][] menu = {
+            {
+                "Pangsit Mie Ayam Jakarta Original",
+                "Pangsit Mie Ayam Yamin Level (0-5)",
+                "Pangsit Mie Ayam Jakarta + Pentol",
+                "Song Mie Ayam",
+                "Pangsit Mie Ayam Jakarta Jumbo",
+                "Pangsit Mie Ayam Yamin + Pentol",
+                "Pangsit Mie Ayam Yamin + Jamur",
+                "Pangsit Mie Ayam Yamin Jumbo"
+            },
+            {
+                "Es Teh Manis",
+                "Es Jeruk Peras (Asli)",
+                "Es Hemaviton",
+                "Es Extrajoss",
+                "Es Milo",
+                "Es Hilo",
+                "Good Day Freeze",
+                "Good Day Mochaccino",
+                "Segar Sari Susu Soda",
+                "Pop Ice All Varian",
+                "Nutrisari All Varian"
+            }
+        };
+
+        int[][] harga = {
+            {14000, 14000, 19000, 19000, 19000, 19000, 19000, 19000},
+            {5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000, 5000}
+        };
+
+        int total = 0;
+        int totalPorsiMakanan = 0;
+        boolean selesai = false;
+
+        System.out.println("=== PROGRAM KASIR WARUNG ===");
+
+        while (!selesai) {
+            System.out.println("Pilih Kategori:");
+            System.out.println("1. Makanan");
+            System.out.println("2. Minuman");
+            System.out.println("3. Selesai & Hitung Total");
+            System.out.print("Pilihan Anda: ");
+            int kategori = input.nextInt();
+
+            switch (kategori) {
+                case 1:
+                    System.out.println("=== MENU MAKANAN ===");
+                    for (int i = 0; i < menu[0].length; i++) {
+                        System.out.println((i + 1) + ". " + menu[0][i] + " - Rp" + harga[0][i]);
+                    }
+                    System.out.println("============================================");
+                    System.out.print("Ingin pesan berapa item makanan? ");
+                    int jumlahMakanan = input.nextInt();
+                    
+                    totalPorsiMakanan += jumlahMakanan;
+
+                    for (int j = 0; j < jumlahMakanan; j++) {
+                        System.out.print("Pilih nomor makanan ke-" + (j + 1) + ": ");
+                        int pilihMakanan = input.nextInt();
+                        if (pilihMakanan > 0 && pilihMakanan <= menu[0].length) {
+                            total += harga[0][pilihMakanan - 1];
+                            System.out.println(menu[0][pilihMakanan - 1] + " ditambahkan ke pesanan.");
+                            System.out.println("============================================");
+                        } else {
+                            System.out.println("Nomor tidak valid.");
+                            j--;
+                            System.out.println("============================================");
+                        }
+                    }
+                    break;
+
+                case 2:
+                    System.out.println("=== MENU MINUMAN ===");
+                    for (int i = 0; i < menu[1].length; i++) {
+                        System.out.println((i + 1) + ". " + menu[1][i] + " - Rp" + harga[1][i]);
+                    }
+
+                    System.out.print("Ingin pesan berapa item minuman? ");
+                    int jumlahMinuman = input.nextInt();
+
+                    for (int j = 0; j < jumlahMinuman; j++) {
+                        System.out.print("Pilih nomor minuman ke-" + (j + 1) + ": ");
+                        int pilihMinuman = input.nextInt();
+                        if (pilihMinuman > 0 && pilihMinuman <= menu[1].length) {
+                            total += harga[1][pilihMinuman - 1];
+                            System.out.println(menu[1][pilihMinuman - 1] + " ditambahkan ke pesanan.");
+                            System.out.println("============================================");
+                        } else {
+                            System.out.println("Nomor tidak valid.");
+                            j--;
+                            System.out.println("============================================");
+                        }
+                    }
+                    break;
+
+                case 3:
+                    selesai = true;
+                    break;
+
+                default:
+                    System.out.println("Pilihan tidak tersedia!");
+            }
+        }
+        
+        System.out.println("============================================");
+        System.out.print("Apakah semua makanan dibungkus? (y/n): ");
+        char bungkus = input.next().charAt(0);
+        if (bungkus == 'y' || bungkus == 'Y') {
+            int biayaBungkus = 1000 * totalPorsiMakanan;
+            total += biayaBungkus;
+            System.out.println("Tambahan bungkus Rp1.000 x " + totalPorsiMakanan + " = Rp" + biayaBungkus);
+        }
+
+        System.out.println("============================================");
+        System.out.println("TOTAL BAYAR: Rp" + total);
+        System.out.println("============================================");
+        System.out.println("Terima kasih sudah berbelanja!");
+        input.close();
+    }
+}
+
